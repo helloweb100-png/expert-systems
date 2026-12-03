@@ -269,17 +269,17 @@
       cache.width = canvas.width; cache.height = canvas.height;
       const c = cache.getContext('2d');
       c.scale(dpr, dpr);
-      c.fillStyle = 'rgba(14,27,30,.14)';
+      c.fillStyle = 'rgba(233,241,241,.12)';
       for (let i = 0; i <= cols; i++) for (let j = 0; j <= rows; j++) c.fillRect(i * cell - 0.5, j * cell - 0.5, 1, 1);
       c.lineWidth = 1;
       traces.forEach(t => {
-        c.strokeStyle = 'rgba(14,27,30,.10)';
+        c.strokeStyle = 'rgba(233,241,241,.07)';
         c.beginPath();
         t.P.forEach(([a, b], i) => (i ? c.lineTo(a + 0.5, b + 0.5) : c.moveTo(a + 0.5, b + 0.5)));
         c.stroke();
         const [sx, sy] = t.P[0], [ex, ey] = t.P[t.P.length - 1];
-        c.strokeStyle = 'rgba(14,27,30,.22)'; c.strokeRect(sx - 2.5, sy - 2.5, 5, 5);
-        c.fillStyle = 'rgba(15,110,119,.38)'; c.fillRect(ex - 2, ey - 2, 4, 4);
+        c.strokeStyle = 'rgba(233,241,241,.18)'; c.strokeRect(sx - 2.5, sy - 2.5, 5, 5);
+        c.fillStyle = 'rgba(62,175,184,.5)'; c.fillRect(ex - 2, ey - 2, 4, 4);
       });
       pulses = [];
       for (let k = 0; k < Math.min(16, traces.length); k++) pulses.push(newPulse(Math.random()));
@@ -312,7 +312,7 @@
         const r0 = Math.floor((mouse.y - R) / cell), r1 = Math.ceil((mouse.y + R) / cell);
         for (let i = c0; i <= c1; i++) for (let j = r0; j <= r1; j++) {
           const x = i * cell, y = j * cell, dd = Math.hypot(x - mouse.x, y - mouse.y);
-          if (dd < R) { const a = 1 - dd / R, s = 1 + a * 2.4; ctx.fillStyle = `rgba(15,110,119,${(a * 0.8).toFixed(3)})`; ctx.fillRect(x - s / 2, y - s / 2, s, s); }
+          if (dd < R) { const a = 1 - dd / R, s = 1 + a * 2.4; ctx.fillStyle = `rgba(69,243,255,${(a * 0.8).toFixed(3)})`; ctx.fillRect(x - s / 2, y - s / 2, s, s); }
         }
       }
       if (RM) return;
@@ -332,7 +332,7 @@
         if (p.d <= p.t.L) {
           const hd = pointAt(p.t, p.d);
           ctx.fillStyle = 'rgba(62,175,184,.16)'; ctx.fillRect(hd[0] - 6, hd[1] - 6, 12, 12);
-          ctx.fillStyle = 'rgba(15,110,119,.95)'; ctx.fillRect(hd[0] - 2, hd[1] - 2, 4, 4);
+          ctx.fillStyle = 'rgba(69,243,255,.95)'; ctx.fillRect(hd[0] - 2, hd[1] - 2, 4, 4);
         }
       });
     }
